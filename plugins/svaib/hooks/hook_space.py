@@ -9,10 +9,30 @@
 from __future__ import annotations
 
 import os
+import re
 import stat
 from collections.abc import Callable
 
 ROOT_MARKERS = ("CLAUDE.md", "AGENTS.md")  # README.md есть у каждого узла — не маркер
+LOCAL_LINK = re.compile(r"(?<!!)(\[[^\]\n]+\]\()([^)\s]+)(\))")
+
+
+def absolute_links(base: str, text: str) -> str:
+    """Раскрывает существующие локальные ссылки в контексте, поданном без адреса файла."""
+    def resolve(m: re.Match) -> str:
+        href = m[2]
+        if re.match(r"^[a-z][a-z0-9+.-]*:", href, re.I) or href.startswith(("#", "/", "//")):
+            return m[0]
+        path, sep, frag = href.partition("#")
+        target = os.path.normpath(os.path.join(base, path))
+        if not os.path.isfile(target):
+            return m[0]
+        destination = target.replace(os.sep, "/") + sep + frag
+        if re.search(r"[\s()]", destination):
+            destination = f"<{destination}>"
+        return f"{m[1]}{destination}{m[3]}"
+
+    return LOCAL_LINK.sub(resolve, text)
 
 
 def state_dir() -> str:

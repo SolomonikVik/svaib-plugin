@@ -1,6 +1,5 @@
 ---
 title: "Тип backlog — будущая работа"
-status: draft
 file_patterns: ["_планы.md", "[0-9][0-9]_backlog.md"]
 ---
 

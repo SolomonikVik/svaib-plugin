@@ -1,6 +1,5 @@
 ---
 title: "Тип decisions — журнал решений"
-status: draft
 file_patterns: ["_решения.md", "[0-9][0-9]_decisions.md"]
 ---
 

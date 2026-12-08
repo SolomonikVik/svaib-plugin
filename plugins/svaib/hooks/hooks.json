@@ -15,6 +15,13 @@
             "command": "python3 -c \"import os,runpy,sys; r=os.environ.get('CLAUDE_PLUGIN_ROOT') or os.environ.get('PLUGIN_ROOT'); r or sys.exit('svaib: plugin root is not set'); runpy.run_path(os.path.join(r,'hooks/launch.py'),run_name='__main__')\" hooks/usage_log.py prompt",
             "timeout": 10,
             "statusMessage": "Учёт работы скиллов — новый запрос"
+          },
+          {
+            "type": "command",
+            "command": "python3 -c \"import os,runpy,sys; r=os.environ.get('CLAUDE_PLUGIN_ROOT') or os.environ.get('PLUGIN_ROOT'); r or sys.exit('svaib: plugin root is not set'); runpy.run_path(os.path.join(r,'hooks/launch.py'),run_name='__main__')\" hooks/inject_skill_adjustments.py prompt",
+            "timeout": 10,
+            "statusMessage": "Надстройки скилла — при явном вызове",
+            "additionalContextLimit": 5000
           }
         ]
       }
@@ -68,6 +75,18 @@
             "additionalContextLimit": 5000
           }
         ]
+      },
+      {
+        "matcher": "Skill|Read|Glob|Grep|Bash|PowerShell|mcp__workspace__bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import os,runpy,sys; r=os.environ.get('CLAUDE_PLUGIN_ROOT') or os.environ.get('PLUGIN_ROOT'); r or sys.exit('svaib: plugin root is not set'); runpy.run_path(os.path.join(r,'hooks/launch.py'),run_name='__main__')\" hooks/inject_skill_adjustments.py post",
+            "timeout": 10,
+            "statusMessage": "Надстройки скилла — при применении и при чтении папки",
+            "additionalContextLimit": 5000
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -100,6 +119,12 @@
             "command": "python3 -c \"import os,runpy,sys; r=os.environ.get('CLAUDE_PLUGIN_ROOT') or os.environ.get('PLUGIN_ROOT'); r or sys.exit('svaib: plugin root is not set'); runpy.run_path(os.path.join(r,'hooks/launch.py'),run_name='__main__')\" hooks/inject_file_spec.py compact",
             "timeout": 10,
             "statusMessage": "Требования к файлам — после сжатия разговора (Claude Code)"
+          },
+          {
+            "type": "command",
+            "command": "python3 -c \"import os,runpy,sys; r=os.environ.get('CLAUDE_PLUGIN_ROOT') or os.environ.get('PLUGIN_ROOT'); r or sys.exit('svaib: plugin root is not set'); runpy.run_path(os.path.join(r,'hooks/launch.py'),run_name='__main__')\" hooks/inject_skill_adjustments.py compact",
+            "timeout": 10,
+            "statusMessage": "Надстройки скилла — после сжатия разговора (Claude Code)"
           }
         ]
       }
@@ -165,6 +190,12 @@
             "command": "python3 -c \"import os,runpy,sys; r=os.environ.get('CLAUDE_PLUGIN_ROOT') or os.environ.get('PLUGIN_ROOT'); r or sys.exit('svaib: plugin root is not set'); runpy.run_path(os.path.join(r,'hooks/launch.py'),run_name='__main__')\" hooks/inject_file_spec.py compact",
             "timeout": 10,
             "statusMessage": "Требования к файлам — после сжатия разговора (Codex)"
+          },
+          {
+            "type": "command",
+            "command": "python3 -c \"import os,runpy,sys; r=os.environ.get('CLAUDE_PLUGIN_ROOT') or os.environ.get('PLUGIN_ROOT'); r or sys.exit('svaib: plugin root is not set'); runpy.run_path(os.path.join(r,'hooks/launch.py'),run_name='__main__')\" hooks/inject_skill_adjustments.py compact",
+            "timeout": 10,
+            "statusMessage": "Надстройки скилла — после сжатия разговора (Codex)"
           }
         ]
       }

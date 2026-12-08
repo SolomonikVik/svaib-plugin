@@ -1,7 +1,6 @@
 ---
 title: "Саммари встречи — файл памяти встречи"
 updated: 2026-11-20
-status: draft
 file_patterns: ["_встречи/*/саммари.md", "meetings/*/summary.md"]
 ---
 

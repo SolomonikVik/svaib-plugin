@@ -1,6 +1,5 @@
 ---
 title: "Тип active — текущая работа"
-status: draft
 file_patterns: ["_делаем.md", "[0-9][0-9]_active.md"]
 ---
 

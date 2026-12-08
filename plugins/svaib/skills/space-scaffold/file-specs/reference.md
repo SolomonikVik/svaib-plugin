@@ -1,6 +1,5 @@
 ---
 title: "Тип reference — справочные файлы (профиль, паспорт, глоссарий и др.)"
-status: draft
 file_patterns: ["employee.md", "профиль.md", "[0-9][0-9]_profile.md", "паспорт.md", "profile.md", "архитектура.md", "architecture.md", "[0-9][0-9]_architecture.md", "глоссарий.md", "glossary.md", "[0-9][0-9]_glossary.md", "speech-aliases.md", "[0-9][0-9]_speech-aliases.md"]
 ---
 

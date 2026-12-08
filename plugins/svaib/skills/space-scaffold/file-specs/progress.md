@@ -1,6 +1,5 @@
 ---
 title: "Хроника — что происходило с объектом и когда"
-status: final
 file_patterns: ["_хроника.md", "[0-9][0-9]_progress.md"]
 ---
 
